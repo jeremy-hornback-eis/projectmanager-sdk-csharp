@@ -21,29 +21,25 @@ namespace ProjectManager.SDK.Models
 {
 
     /// <summary>
-    /// User dashboard create or update dto
+    /// The values a history line records.
     /// </summary>
-    public class DashboardSettingCreateDto : ApiModel
+    public class HistoryDataDto : ApiModel
     {
 
         /// <summary>
-        /// Unique ID
+        /// The value before the change, or null when there was none.
         /// </summary>
-        public Guid? Id { get; set; }
+        public object From { get; set; }
 
         /// <summary>
-        /// User ID
+        /// The value after the change, or null when there is none.
         /// </summary>
-        public Guid? UserId { get; set; }
+        public object To { get; set; }
 
         /// <summary>
-        /// Either custom or one of DashboardType enum
+        /// Extra detail some lines carry, such as the date of the project version a restore went back
+        /// to.
         /// </summary>
-        public string Type { get; set; }
-
-        /// <summary>
-        /// React grid layout configuration
-        /// </summary>
-        public ReactGridLayoutDto ReactGridLayout { get; set; }
+        public object Type { get; set; }
     }
 }
