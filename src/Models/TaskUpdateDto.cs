@@ -103,7 +103,14 @@ namespace ProjectManager.SDK.Models
         public int? PlannedEffort { get; set; }
 
         /// <summary>
-        /// The planned cost for this Task.  Cannot be negative.
+        /// The planned cost for this Task.  Cannot be negative or more than 90,000,000,000,000.
+        ///
+        /// When project costs are on for the workspace, the Task&#39;s planned cost is the total of its
+        /// planned project costs, so a new value can only be set when the Task has no planned project
+        /// cost, which creates one, or exactly one with a quantity of 1, whose unit cost becomes the
+        /// value.  Any other Task, and any summary Task, refuses it with a 400 and nothing in the
+        /// request is saved; a value equal to the Task&#39;s current planned cost is no change.  It needs
+        /// the &quot;See hourly rates, costs and budgets&quot; permission, and can have at most 2 decimal places.
         /// </summary>
         public decimal? PlannedCost { get; set; }
 
@@ -147,7 +154,15 @@ namespace ProjectManager.SDK.Models
         public int? ActualDuration { get; set; }
 
         /// <summary>
-        /// If set, this represents the actual tracked cost for this Task.
+        /// If set, this represents the actual tracked cost for this Task.  Cannot be negative or more than
+        /// 90,000,000,000,000.
+        ///
+        /// When project costs are on for the workspace, the Task&#39;s actual cost is the total of its
+        /// actual project costs, so a new value can only be set when the Task has no actual project
+        /// cost, which creates one, or exactly one with a quantity of 1, whose unit cost becomes the
+        /// value.  Any other Task, and any summary Task, refuses it with a 400 and nothing in the
+        /// request is saved; a value equal to the Task&#39;s current actual cost is no change.  It needs
+        /// the &quot;See hourly rates, costs and budgets&quot; permission, and can have at most 2 decimal places.
         /// </summary>
         public decimal? ActualCost { get; set; }
 
@@ -174,5 +189,27 @@ namespace ProjectManager.SDK.Models
         /// milestone is locked, it represents a fixed time within the project that can be used to relate to other tasks.
         /// </summary>
         public bool? IsMilestone { get; set; }
+
+        /// <summary>
+        /// Set this to true to break this Task out of its recurring series as part of this update.
+        ///
+        /// The Task is detached from its series, clearing its parent/child relationship and its
+        /// recurrence settings.  Any other changes in the same update are then applied to this
+        /// Task alone rather than being propagated across the rest of the series.
+        ///
+        /// This has no effect if the Task is not part of a recurring series.  A Task can only be
+        /// made recurring through the TaskRecurrency endpoints.
+        /// </summary>
+        public bool? BreakRecurrency { get; set; }
+
+        /// <summary>
+        /// Object contains data to move task to another project.
+        ///
+        /// Moving a Task creates a new Task in the other project and deletes this one, so the Task&#39;s id
+        /// changes: the response&#39;s `id` is the new Task&#39;s id, and this id no longer finds it. Its
+        /// assignees, tags, todos, custom field values, comments and files (and its time entries, when
+        /// kept) move to the new Task; its dependencies are removed. A summary Task can&#39;t be moved.
+        /// </summary>
+        public MoveTaskToProjectDto MoveToProject { get; set; }
     }
 }
