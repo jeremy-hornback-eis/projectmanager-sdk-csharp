@@ -88,7 +88,12 @@ namespace ProjectManager.SDK.Models
         public int? PlannedEffort { get; set; }
 
         /// <summary>
-        /// The planned cost for this Task.  Cannot be negative.
+        /// The planned cost for this Task.  Cannot be negative or more than 90,000,000,000,000.
+        ///
+        /// When project costs are on for the workspace, the Task&#39;s planned cost is the total of its
+        /// planned project costs: a value sent here, 0 included, becomes the Task&#39;s one planned
+        /// project cost once the Task is created.  It needs the &quot;See hourly rates, costs and budgets&quot;
+        /// permission, and can have at most 2 decimal places.
         /// </summary>
         public decimal? PlannedCost { get; set; }
 
@@ -100,7 +105,12 @@ namespace ProjectManager.SDK.Models
         public string ActualStartDate { get; set; }
 
         /// <summary>
-        /// The actual cost of this Task to date, if known.
+        /// The actual cost of this Task to date, if known.  Cannot be negative or more than 90,000,000,000,000.
+        ///
+        /// When project costs are on for the workspace, the Task&#39;s actual cost is the total of its
+        /// actual project costs: a value sent here, 0 included, becomes the Task&#39;s one actual project
+        /// cost once the Task is created.  It needs the &quot;See hourly rates, costs and budgets&quot;
+        /// permission, and can have at most 2 decimal places.
         /// </summary>
         public decimal? ActualCost { get; set; }
 

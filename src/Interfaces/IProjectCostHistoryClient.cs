@@ -22,21 +22,17 @@ using ProjectManager.SDK.Models;
 namespace ProjectManager.SDK.Interfaces
 {
     /// <summary>
-    /// API methods related to Dashboard
+    /// API methods related to ProjectCostHistory
     /// </summary>
-    public interface IDashboardClient
+    public interface IProjectCostHistoryClient
     {
 
         /// <summary>
-        /// Returns user dashboard settings
+        /// Retrieve the history of a cost, newest change first. Names are shown as they were when each
+        /// change was made, so a unit, category, task or person renamed or deleted since still reads as it
+        /// did. A closed Project&#39;s cost history can still be retrieved.
         /// </summary>
-        /// <param name="type">The dashboard type that is not custom. For a list of values, see `DashboardTypeValues`.</param>
-        Task<AstroResult<DashboardSettingDto>> RetrieveDashboardUserSettings(string type);
-
-        /// <summary>
-        /// Create or Update User Dashboard Settings
-        /// </summary>
-        /// <param name="body">User dashboard settings object</param>
-        Task<AstroResult<DashboardSettingDto>> CreateOrUpdateUserDashboardSettings(DashboardSettingCreateDto body);
+        /// <param name="projectCostId">The unique identifier of the cost</param>
+        Task<AstroResult<EntityHistoryDto[]>> RetrieveProjectCostHistory(Guid projectCostId);
     }
 }
